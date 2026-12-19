@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="ocean">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Sınıf Süper Ders Arena</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- RENK TEMALARI (CSS Değişkenleri) --- */
+        :root, [data-theme="ocean"] {
+            --bg-start: #eff6ff;
+            --bg-mid: #e0f2fe;
+            --bg-end: #f0f9ff;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #06b6d4;
+            --gradient-main: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+        }
+        [data-theme="sunset"] {
+            --bg-start: #fff7ed;
+            --bg-mid: #ffedd5;
+            --bg-end: #ffe4e6;
+            --primary: #ea580c;
+            --primary-dark: #c2410c;
+            --accent: #f43f5e;
+            --gradient-main: linear-gradient(135deg, #f97316 0%, #f43f5e 100%);
+            --badge-bg: #ffedd5;
+            --badge-text: #9a3412;
+        }
+        [data-theme="forest"] {
+            --bg-start: #ecfdf5;
+            --bg-mid: #d1fae5;
+            --bg-end: #f0fdf4;
+            --primary: #059669;
+            --primary-dark: #047857;
+            --accent: #84cc16;
+            --gradient-main: linear-gradient(135deg, #059669 0%, #65a30d 100%);
+            --badge-bg: #d1fae5;
+            --badge-text: #065f46;
+        }
+        [data-theme="galaxy"] {
+            --bg-start: #f5f3ff;
+            --bg-mid: #ede9fe;
+            --bg-end: #fae8ff;
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --accent: #d946ef;
+            --gradient-main: linear-gradient(135deg, #7c3aed 0%, #d946ef 100%);
+            --badge-bg: #ede9fe;
+            --badge-text: #5b21b6;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+            min-height: 100vh;
+            transition: background 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .theme-gradient {
+            background: var(--gradient-main);
+        }
+        .theme-text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+        }
+        .theme-btn {
+            background: var(--gradient-main);
+            color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .btn-bounce:active {
+            transform: scale(0.96);
+        }
+        .theme-dot {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .theme-dot.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px var(--primary);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confetti-fall 3s linear forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col">
+
+    <!-- ÜST BAR (HEADER) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo ve Başlık -->
+            <button onclick="showHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-11 h-11 rounded-2xl theme-gradient text-white flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition-transform">
+                    🌟
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black theme-text-gradient leading-tight">
+                        4. Sınıf Süper Ders Arena
+                    </h1>
+                    <p class="text-xs font-bold text-slate-500">12 Ders • 120 Konu Testi</p>
+                </div>
+            </button>
+
+            <!-- Hızlı Gezinme Butonları -->
+            <nav class="flex items-center gap-2">
+                <button onclick="playSound('click'); showHome();" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm border border-slate-200 transition-colors btn-bounce">
+                    📚 Dersler
+                </button>
+                <button onclick="playSound('click'); openProgressModal();" class="px-3.5 py-1.5 rounded-xl theme-badge hover:opacity-90 font-extrabold text-xs sm:text-sm transition-all btn-bounce">
+                    📊 İlerlemem
+                </button>
+            </nav>
+
+            <!-- Renk Teması Seçici + İstatistikler -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <!-- 4 Renk Teması -->
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200" title="Renk Teması Seç">
+                    <span class="text-xs font-extrabold text-slate-500 hidden md:inline">Tema:</span>
+                    <button onclick="setTheme('ocean')" id="dot-ocean" title="Okyanus Mavisi" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-br from-blue-600 to-cyan-400 cursor-pointer"></button>
+                    <button onclick="setTheme('sunset')" id="dot-sunset" title="Gün Batımı Turuncusu" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 cursor-pointer"></button>
+                    <button onclick="setTheme('forest')" id="dot-forest" title="Orman Yeşili" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-br from-emerald-600 to-lime-500 cursor-pointer"></button>
+                    <button onclick="setTheme('galaxy')" id="dot-galaxy" title="Galaksi Moru" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-500 cursor-pointer"></button>
+                </div>
+
+                <!-- Puan -->
+                <div class="flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border border-amber-200 shadow-sm">
+                    <span>⭐</span>
+                    <span id="header-score">0</span> <span class="hidden sm:inline">Puan</span>
+                </div>
+
+                <!-- Tamamlanan Testler -->
+                <div class="flex items-center gap-1.5 bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border border-emerald-200 shadow-sm">
+                    <span>✅</span>
+                    <span id="header-completed">0/120</span> <span class="hidden sm:inline">Test</span>
+                </div>
+
+                <!-- Ses Aç/Kapat -->
+                <button onclick="toggleSound()" id="sound-btn" title="Sesi Aç/Kapat" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors font-bold text-sm border border-slate-200">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. GÖRÜNÜM: ANA EKRAN (12 DERS) -->
+        <section id="view-home" class="animate-pop">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full theme-badge font-extrabold text-xs sm:text-sm mb-3 tracking-wide shadow-sm">
+                    🎓 4. SINIF İNTERAKTİF EĞİTİM PORTALI
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">
+                    Hoş Geldin Şampiyon! 🚀
+                </h2>
+                <p class="text-slate-600 font-semibold text-base sm:text-lg">
+                    12 dersten birini seç, her dersteki 10 konu testini çöz, puanları ve yıldızları topla!
+                </p>
+            </div>
+
+            <!-- 12 Ders Kartları Grid -->
+            <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                <!-- JavaScript ile doldurulacak -->
+            </div>
+
+            <!-- İlerlemeyi Sıfırla -->
+            <div class="mt-12 text-center">
+                <button onclick="openResetModal()" class="text-xs font-bold text-slate-400 hover:text-rose-500 underline transition-colors">
+                    Tüm kayıtlı puanları ve ilerlemeyi sıfırla
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. GÖRÜNÜM: KONU TESTLERİ LİSTESİ (10 TEST) -->
+        <section id="view-topics" class="hidden animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <button onclick="showHome()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-extrabold shadow-sm border border-slate-200 transition-all btn-bounce">
+                    ⬅️ Derslere Dön
+                </button>
+                <div id="topic-subject-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl font-black text-white shadow-sm">
+                    <!-- JS -->
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 mb-6">
+                <h2 id="topic-subject-title" class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">Ders Adı</h2>
+                <p class="text-slate-500 font-semibold text-sm sm:text-base">
+                    Her test 5 sorudan oluşur. Her doğru cevap +20 puan kazandırır (Toplam 100 Puan).
+                </p>
+            </div>
+
+            <!-- 10 Test Kartı -->
+            <div id="topics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </section>
+
+        <!-- 3. GÖRÜNÜM: TEST / OYUN EKRANI -->
+        <section id="view-quiz" class="hidden animate-pop max-w-3xl mx-auto">
+            <!-- Üst Bilgi -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <button onclick="backToTopics()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 font-bold text-sm shadow-sm border border-slate-200 transition-all">
+                    ✖️ Testten Çık
+                </button>
+                <div class="flex items-center gap-2">
+                    <span id="quiz-progress-text" class="px-3 py-1.5 rounded-xl theme-badge font-extrabold text-xs sm:text-sm">
+                        Soru 1 / 5
+                    </span>
+                    <span id="quiz-current-score" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm">
+                        0 Puan
+                    </span>
+                </div>
+            </div>
+
+            <!-- İlerleme Çubuğu -->
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-6 shadow-inner">
+                <div id="quiz-progress-bar" class="h-full theme-gradient transition-all duration-300" style="width: 20%"></div>
+            </div>
+
+            <!-- Soru Kartı -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200/80">
+                <div class="mb-2">
+                    <span id="quiz-topic-label" class="text-xs font-extrabold uppercase tracking-wider theme-badge px-3 py-1 rounded-lg">
+                        Konu Adı
+                    </span>
+                </div>
+                <h3 id="question-text" class="text-xl sm:text-2xl font-black text-slate-800 leading-snug mb-6 mt-3">
+                    Soru metni burada görünecek...
+                </h3>
+
+                <!-- 4 Şık (A, B, C, D) -->
+                <div id="options-container" class="grid grid-cols-1 gap-3 sm:gap-4">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <!-- Açıklama / Çözüm Kutusu -->
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 animate-pop">
+                    <div class="flex items-start gap-3">
+                        <span id="feedback-icon" class="text-2xl mt-0.5">✅</span>
+                        <div>
+                            <h4 id="feedback-title" class="font-black text-base sm:text-lg">Harika! Doğru Cevap!</h4>
+                            <p id="feedback-explanation" class="text-sm sm:text-base font-semibold mt-1 opacity-90"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sonraki Soru Butonu -->
+                <div class="mt-6 flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-2xl theme-btn font-black text-base shadow-md btn-bounce">
+                        Sonraki Soru ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GÖRÜNÜM: TEST SONUÇ EKRANI -->
+        <section id="view-result" class="hidden animate-pop max-w-2xl mx-auto text-center">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80">
+                <div id="result-emoji" class="text-6xl sm:text-7xl mb-4">🏆</div>
+                <h2 id="result-title" class="text-3xl sm:text-4xl font-black text-slate-800 mb-2">Tebrikler!</h2>
+                <p id="result-subtitle" class="text-slate-500 font-bold text-base sm:text-lg mb-6"></p>
+
+                <!-- Yıldızlar -->
+                <div id="result-stars" class="flex justify-center gap-2 text-4xl sm:text-5xl mb-6">
+                    ⭐⭐⭐
+                </div>
+
+                <!-- Puan Kartı -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-amber-600 uppercase">Puan</div>
+                        <div id="result-score" class="text-2xl sm:text-3xl font-black text-amber-700">100</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-emerald-600 uppercase">Doğru</div>
+                        <div id="result-correct" class="text-2xl sm:text-3xl font-black text-emerald-700">5</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-rose-600 uppercase">Yanlış</div>
+                        <div id="result-wrong" class="text-2xl sm:text-3xl font-black text-rose-700">0</div>
+                    </div>
+                </div>
+
+                <!-- Aksiyon Butonları -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="playSound('click'); replayQuiz();" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl theme-btn font-black text-sm sm:text-base shadow-md btn-bounce">
+                        🔄 Testi Tekrar Çöz
+                    </button>
+                    <button onclick="playSound('click'); backToTopics();" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-sm sm:text-base btn-bounce transition-all">
+                        📋 Aynı Dersteki Diğer Konular
+                    </button>
+                    <button onclick="playSound('click'); showHome();" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl theme-badge hover:opacity-90 font-black text-sm sm:text-base btn-bounce transition-all">
+                        🏠 Tüm Derslere Dön
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto py-6 text-center text-xs sm:text-sm font-bold text-slate-500">
+        <p>4. Sınıf Süper Ders Arena • İnternetsiz Çalışır • Başarılar Şampiyon! 🌟</p>
+    </footer>
+
+    <!-- SIFIRLAMA ONAY MODALI -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl animate-pop text-center">
+            <div class="text-4xl mb-3">⚠️</div>
+            <h3 class="text-xl font-black text-slate-800 mb-2">İlerlemeyi Sıfırla</h3>
+            <p class="text-sm font-semibold text-slate-600 mb-6">
+                Tüm derslerdeki kayıtlı puanların ve tamamlanan test rozetlerin silinecek. Emin misin?
+            </p>
+            <div class="flex gap-3">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold">
+                    Vazgeç
+                </button>
+                <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold">
+                    Evet, Sıfırla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- İLERLEMEM ÖZET MODALI -->
+    <div id="progress-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-pop">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-800">📊 İlerleme Karnem</h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500">Ders bazında tamamlanan testler ve puanların</p>
+                </div>
+                <button onclick="closeProgressModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 text-center">
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-amber-600">TOPLAM PUAN</div>
+                    <div id="modal-total-score" class="text-2xl font-black text-amber-700">0</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-emerald-600">TAMAMLANAN TEST</div>
+                    <div id="modal-completed-count" class="text-2xl font-black text-emerald-700">0/120</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-indigo-50 border border-indigo-200 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-indigo-600">GENEL BAŞARI</div>
+                    <div id="modal-success-rate" class="text-2xl font-black text-indigo-700">0%</div>
+                </div>
+            </div>
+
+            <div id="progress-subject-list" class="overflow-y-auto space-y-2.5 pr-1 flex-grow">
+                <!-- JS ile doldurulacak -->
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-100 flex justify-end">
+                <button onclick="closeProgressModal()" class="px-6 py-2.5 rounded-2xl theme-btn font-black text-sm">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- RENK TEMASI YÖNETİMİ ---
+        const THEME_KEY = 'super_ders_arena_theme';
+
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            ['ocean', 'sunset', 'forest', 'galaxy'].forEach(t => {
+                const dot = document.getElementById(`dot-${t}`);
+                if (dot) dot.classList.toggle('active', t === themeName);
+            });
+            try { localStorage.setItem(THEME_KEY, themeName); } catch (e) {}
+        }
+
+        function loadTheme() {
+            let saved = 'ocean';
+            try { saved = localStorage.getItem(THEME_KEY) || 'ocean'; } catch (e) {}
+            setTheme(saved);
+        }
+
+        // --- WEB AUDIO API SES EFEKTLERİ (Tamamen Çevrimdışı Çalışır) ---
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq, duration, startOffset = 0, type = 'sine', volume = 0.15) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startOffset);
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime + startOffset);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startOffset + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + startOffset);
+                osc.stop(audioCtx.currentTime + startOffset + duration);
+            } catch (e) {}
+        }
+
+        function playSound(kind) {
+            if (kind === 'click') {
+                playTone(600, 0.06, 0, 'sine', 0.08);
+            } else if (kind === 'correct') {
+                playTone(523.25, 0.12, 0);
+                playTone(659.25, 0.14, 0.08);
+                playTone(783.99, 0.2, 0.16);
+            } else if (kind === 'wrong') {
+                playTone(220, 0.18, 0, 'sawtooth', 0.1);
+                playTone(165, 0.25, 0.12, 'sawtooth', 0.1);
+            } else if (kind === 'finish') {
+                [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.18, i * 0.1));
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // --- 12 DERS VE 120 KONU BAŞLIĞI ---
+        const SUBJECTS = [
+            {
+                id: 'matematik', name: 'Matematik', icon: '✖️',
+                color: 'from-blue-500 to-indigo-600', badgeBg: 'bg-blue-600',
+                topics: [
+                    '2 İşlemli Zor Çarpma Problemleri', 'İki Basamaklı × İki Basamaklı Çarpma',
+                    'Doğal Sayılar ve Basamak Değeri', 'Toplama ve Çıkarma Problemleri',
+                    'Bölme İşlemi ve Problemleri', 'Kesirler ve Sıralama',
+                    'Zaman Ölçme Problemleri', 'Çevre ve Alan Hesaplama',
+                    'Sıvı Ölçme ve Tartma', 'Açı ve Geometrik Şekiller'
+                ]
+            },
+            {
+                id: 'fen', name: 'Fen Bilimleri', icon: '🔬',
+                color: 'from-emerald-500 to-teal-600', badgeBg: 'bg-emerald-600',
+                topics: [
+                    'Yer Kabuğu ve Kayaçlar', 'Dünya\'nın Hareketleri',
+                    'Besinlerimiz ve Sağlığımız', 'Kuvvetin Etkileri ve Mıknatıs',
+                    'Maddenin Ölçülebilir Özellikleri', 'Isı ve Sıcaklık',
+                    'Aydınlatma ve Ses Teknolojileri', 'Işık ve Ses Kirliliği',
+                    'İnsan ve Çevre İlişkisi', 'Basit Elektrik Devreleri'
+                ]
+            },
+            {
+                id: 'sosyal', name: 'Sosyal Bilgiler', icon: '🌍',
+                color: 'from-amber-500 to-orange-600', badgeBg: 'bg-amber-600',
+                topics: [
+                    'Birey ve Toplum (Kimlik Belgesi)', 'Kültür ve Miras (Millî Mücadele)',
+                    'Yönler ve Kroki Okuma', 'Hava Olayları ve İklim',
+                    'Doğal Afetlerden Korunma', 'Teknolojik Ürünlerin Gelişimi',
+                    'Üretim, Dağıtım ve Tüketim', 'Bilinçli Tüketici ve Bütçe',
+                    'Etkin Vatandaşlık ve Haklar', 'Küresel Bağlantılar ve Ülkeler'
+                ]
+            },
+            {
+                id: 'turkce', name: 'Türkçe', icon: '📖',
+                color: 'from-rose-500 to-pink-600', badgeBg: 'bg-rose-600',
+                topics: [
+                    'Eş ve Zıt Anlamlı Sözcükler', 'Eş Sesli (Sesteş) Sözcükler',
+                    'Gerçek ve Mecaz Anlam', 'Deyimler ve Atasözleri',
+                    'Büyük Harflerin Yazımı', 'Noktalama İşaretleri',
+                    'De / Ki Bağlaçlarının Yazımı', 'Paragrafta Ana Fikir ve Konu',
+                    '5N1K Soruları', 'Neden-Sonuç ve Amaç-Sonuç'
+                ]
+            },
+            {
+                id: 'ingilizce', name: 'İngilizce', icon: '🇬🇧',
+                color: 'from-violet-500 to-purple-600', badgeBg: 'bg-violet-600',
+                topics: [
+                    'Classroom Rules (Sınıf Kuralları)', 'Nationality (Ülkeler ve Milletler)',
+                    'Cartoon Characters (Can / Can\'t)', 'Free Time (Boş Zaman)',
+                    'My Day (Günlük Rutinler)', 'Fun with Science (Bilim Deneyleri)',
+                    'Jobs (Meslekler)', 'My Clothes (Kıyafetler)',
+                    'My Friends (Dış Görünüş)', 'Food and Drinks (Yiyecek İçecekler)'
+                ]
+            },
+            {
+                id: 'din', name: 'Din Kültürü', icon: '🌙',
+                color: 'from-teal-500 to-cyan-600', badgeBg: 'bg-teal-600',
+                topics: [
+                    'Günlük Konuşmalarda Dinî İfadeler', 'Dilek ve Dualarımız',
+                    'İslam\'ın Şartları', 'İmanın Şartları',
+                    'Temizlik ve Abdest', 'Güzel Ahlak ve Saygı',
+                    'Hz. Muhammed\'in Çocukluğu', 'Hz. Muhammed\'in Dürüstlüğü',
+                    'Sevgi, Kardeşlik ve Yardımlaşma', 'Aile İçi İletişim'
+                ]
+            },
+            {
+                id: 'trafik', name: 'Trafik Güvenliği', icon: '🚦',
+                color: 'from-red-500 to-orange-500', badgeBg: 'bg-red-600',
+                topics: [
+                    'Trafik İşaret ve Levhaları', 'Yaya Geçitleri ve Alt/Üst Geçit',
+                    'Trafik Işıklarının Anlamları', 'Emniyet Kemeri ve Çocuk Koltuğu',
+                    'Bisiklet ve Scooter Güvenliği', 'Toplu Taşımada Uyulacak Kurallar',
+                    'Okul Servisinde Güvenlik', 'Trafikte Öncelikli Araçlar',
+                    'İlk Yardımın Temel Kuralları', 'Trafik Polislerinin İşaretleri'
+                ]
+            },
+            {
+                id: 'insan', name: 'İnsan Hakları', icon: '🤝',
+                color: 'from-sky-500 to-blue-600', badgeBg: 'bg-sky-600',
+                topics: [
+                    'İnsan Olmanın Temel Hakları', 'Çocuk Hakları Sözleşmesi',
+                    'Hak, Özgürlük ve Sorumluluk', 'Eşitlik ve Adalet Kavramı',
+                    'Farklılıklara Saygı Duymak', 'Birlikte Yaşama Kültürü',
+                    'Uzlaşma ve Anlaşmazlık Çözme', 'Kurallara Neden Uymalıyız?',
+                    'Demokrasi ve Seçim Kültürü', 'Sivil Toplum Kuruluşları'
+                ]
+            },
+            {
+                id: 'gorsel', name: 'Görsel Sanatlar', icon: '🎨',
+                color: 'from-fuchsia-500 to-pink-600', badgeBg: 'bg-fuchsia-600',
+                topics: [
+                    'Ana ve Ara Renkler', 'Sıcak ve Soğuk Renkler',
+                    'Geometrik ve Organik Şekiller', 'Çizgi ve Doku Çalışmaları',
+                    'Perspektif (Derinlik) Bilgisi', 'Ünlü Türk Ressamları',
+                    'Müzeler ve Tarihî Eserler', 'Geri Dönüşüm ve Atık Sanat',
+                    'Kolaj ve Baskı Teknikleri', 'Oran-Orantı ve Portre'
+                ]
+            },
+            {
+                id: 'muzik', name: 'Müzik', icon: '🎵',
+                color: 'from-indigo-500 to-blue-500', badgeBg: 'bg-indigo-600',
+                topics: [
+                    'Notalar ve Portedeki Yerleri', 'Sol Anahtarı ve Ölçü',
+                    'İstiklal Marşı ve Söyleme Kuralları', 'Millî ve Bayram Şarkılarımız',
+                    'Ritmik Vuruşlar ve Süreler', 'Türk Halk Müziği Çalgıları',
+                    'Batı Müziği Çalgıları', 'Hızlı ve Yavaş Tempo',
+                    'Sesin Yüksekliği ve Gürlüğü', 'Doğadaki ve Çevremizdeki Sesler'
+                ]
+            },
+            {
+                id: 'beden', name: 'Beden Eğitimi', icon: '⚽',
+                color: 'from-lime-500 to-green-600', badgeBg: 'bg-lime-600',
+                topics: [
+                    'Isınma ve Soğuma Hareketleri', 'Takım Oyunlarında İş Birliği',
+                    'Fair Play (Dürüst Oyun)', 'Geleneksel Çocuk Oyunlarımız',
+                    'Denge ve Koordinasyon', 'Atletizm: Koşu, Atlama, Atma',
+                    'Top Kontrolü ve Paslaşma', 'Sporcu Beslenmesi ve Su',
+                    'Sağlıklı Duruş Alışkanlıkları', 'Fiziksel Aktivite ve Uyku'
+                ]
+            },
+            {
+                id: 'bilisim', name: 'Bilişim Teknolojileri', icon: '💻',
+                color: 'from-slate-600 to-indigo-700', badgeBg: 'bg-slate-700',
+                topics: [
+                    'Donanım ve Yazılım Nedir?', 'Giriş ve Çıkış Birimleri',
+                    'Dosya ve Klasör Yönetimi', 'Güvenli İnternet ve Şifreler',
+                    'Siber Zorbalıktan Korunma', 'Dijital Ayak İzi ve Gizlilik',
+                    'Algoritma ve Akış Şeması', 'Blok Tabanlı Kodlama Mantığı',
+                    'Döngüler ve Koşul İfadeleri', 'Teknoloji ve Sağlık (Ekran Süresi)'
+                ]
+            }
+        ];
+
+        // --- ÖZGÜN 4. SINIF SORU BANKASI ---
+        const CUSTOM_QUESTIONS = {
+            'matematik-0': [
+                { q: 'Bir kırtasiyede 24 paket kalem vardır. Her pakette 15 kalem bulunuyor. Kalemlerin 85 tanesi satılırsa geriye kaç kalem kalır?', o: ['275', '285', '265', '295'], a: 0, e: '24 × 15 = 360 kalem. 360 − 85 = 275 kalem kalır.' },
+                { q: 'Bir okulda 18 sınıf vardır. Her sınıfta 12 sıra ve her sırada 2 öğrenci oturmaktadır. Okulda toplam kaç öğrenci vardır?', o: ['412', '424', '432', '440'], a: 2, e: '18 × 12 = 216 sıra. 216 × 2 = 432 öğrenci.' },
+                { q: 'Zeynep günde 35 sayfa kitap okuyor. 14 gün boyunca kitap okuduktan sonra kitabın bitmesi için 110 sayfa kalıyor. Kitap toplam kaç sayfadır?', o: ['580', '590', '600', '610'], a: 2, e: '35 × 14 = 490 sayfa. 490 + 110 = 600 sayfa.' },
+                { q: 'Bir manav tanesi 16 TL olan 25 kasa elma aldı. Ayrıca taşıma için 120 TL ödedi. Manav toplam kaç TL harcadı?', o: ['500 TL', '520 TL', '540 TL', '480 TL'], a: 1, e: '25 × 16 = 400 TL. 400 + 120 = 520 TL.' },
+                { q: 'Mert her biri 48 TL olan 12 oyuncaktan aldı. Satıcıya 600 TL verdi. Mert kaç TL para üstü alır?', o: ['14 TL', '24 TL', '34 TL', '44 TL'], a: 1, e: '48 × 12 = 576 TL. 600 − 576 = 24 TL para üstü.' }
+            ],
+            'matematik-1': [
+                { q: '34 × 25 işleminin sonucu kaçtır?', o: ['800', '825', '850', '875'], a: 2, e: '34 × 20 = 680, 34 × 5 = 170. Toplam: 850.' },
+                { q: '46 × 18 işleminin sonucu kaçtır?', o: ['818', '828', '838', '848'], a: 1, e: '46 × 10 = 460, 46 × 8 = 368. Toplam: 828.' },
+                { q: '52 × 31 işleminin sonucu kaçtır?', o: ['1512', '1612', '1622', '1712'], a: 1, e: '52 × 30 = 1560, 52 × 1 = 52. Toplam: 1612.' },
+                { q: '29 × 43 işleminin sonucu kaçtır?', o: ['1247', '1237', '1147', '1257'], a: 0, e: '29 × 40 = 1160, 29 × 3 = 87. Toplam: 1247.' },
+                { q: '65 × 24 işleminin sonucu kaçtır?', o: ['1460', '1540', '1560', '1660'], a: 2, e: '65 × 20 = 1300, 65 × 4 = 260. Toplam: 1560.' }
+            ],
+            'fen-0': [
+                { q: 'Aşağıdakilerden hangisi ekonomik değeri olan bir kayaçtır (maden)?', o: ['Çakıl taşı', 'Mermer', 'Kum', 'Toprak'], a: 1, e: 'Mermer, altın, demir gibi ekonomik değeri olan kayaçlara maden denir.' },
+                { q: 'Fosiller genellikle hangi tür kayaçların içinde oluşur?', o: ['Tortul kayaçlar', 'Magmatik kayaçlar', 'Buzullar', 'Metal levhalar'], a: 0, e: 'Fosiller milyonlarca yıl boyunca tortul kayaçların içinde oluşur.' },
+                { q: 'Aşağıdakilerden hangisi bir fosil olamaz?', o: ['Dinozor kemiği', 'Reçine içindeki böcek', 'Plastik oyuncak', 'Yaprak izi'], a: 2, e: 'Fosiller geçmişte yaşamış canlıların taşlaşmış kalıntılarıdır.' },
+                { q: 'Yer kabuğunu oluşturan en temel katman aşağıdakilerden hangisidir?', o: ['Kayaçlar', 'Su', 'Hava', 'Bulut'], a: 0, e: 'Yer kabuğu dev kayaçlardan oluşur.' },
+                { q: 'Dünya\'nın kendi ekseni etrafında dönmesi sonucu ne oluşur?', o: ['Mevsimler', 'Gece ve gündüz', 'Yıllar', 'Gelgitler'], a: 1, e: 'Dünya\'nın 24 saatlik dönme hareketi gece ve gündüzü oluşturur.' }
+            ],
+            'sosyal-0': [
+                { q: 'T.C. Kimlik Numaramız kaç rakamdan oluşur?', o: ['9', '10', '11', '12'], a: 2, e: 'Herkese özel T.C. Kimlik Numarası 11 rakamdan oluşur.' },
+                { q: 'Aşağıdakilerden hangisi kimlik belgesinde yer almaz?', o: ['Ad ve Soyad', 'Doğum Tarihi', 'En sevilen renk', 'Anne ve Baba adı'], a: 2, e: 'Kişisel zevkler kimlik belgesinde yer almaz.' },
+                { q: 'Bir kişinin yaşamını kronolojik sırayla anlatan çizelgeye ne denir?', o: ['Kroki', 'Zaman şeridi', 'Harita', 'Bütçe'], a: 1, e: 'Kronolojiye göre dizilen olaylar zaman şeridi ile gösterilir.' },
+                { q: 'Farklılıklara saygı duymak toplumda neyi artırır?', o: ['Anlaşmazlığı', 'Hoşgörü ve barışı', 'Kavgayı', 'Gürültüyü'], a: 1, e: 'Saygı, birlik ve beraberliği güçlendirir.' },
+                { q: 'Kroki çizilirken hangi teknik kullanılır?', o: ['Ölçeksiz kuş bakışı çizim', 'Fotoğraf yapıştırma', 'Üç boyutlu maket', 'Boya dökme'], a: 0, e: 'Kroki, bir yerin kuş bakışı ve ölçeksiz çizimidir.' }
+            ],
+            'turkce-0': [
+                { q: '"Öğrenci" sözcüğünün eş anlamlısı aşağıdakilerden hangisidir?', o: ['Öğretmen', 'Talebe', 'Okul', 'Sınıf'], a: 1, e: 'Öğrenci sözcüğünün eş anlamlısı "talebe"dir.' },
+                { q: '"Cimri" sözcüğünün zıt anlamlısı hangisidir?', o: ['Fakir', 'Cömert', 'Zengin', 'Tutumlu'], a: 1, e: 'Cimri sözcüğünün zıttı "cömert"tir.' },
+                { q: '"Vatan" sözcüğünün eş anlamlısı hangisidir?', o: ['Şehir', 'Yurt', 'Köy', 'Sokak'], a: 1, e: 'Vatan ve yurt eş anlamlı sözcüklerdir.' },
+                { q: '"Taze" sözcüğünün zıt anlamlısı aşağıdakilerden hangisidir?', o: ['Eski', 'Bayat', 'Çürük', 'Yeni'], a: 1, e: 'Taze sözcüğünün zıt anlamlısı "bayat"tır.' },
+                { q: '"Sözcük" kelimesinin eş anlamlısı nedir?', o: ['Harf', 'Cümle', 'Kelime', 'Hece'], a: 2, e: 'Sözcük ve kelime eş anlamlıdır.' }
+            ],
+            'ingilizce-0': [
+                { q: '"Be quiet, please!" ifadesinin Türkçe anlamı nedir?', o: ['Lütfen otur', 'Lütfen sessiz ol', 'Tahtaya kalk', 'Kapıyı kapat'], a: 1, e: '"Be quiet" sessiz ol anlamına gelir.' },
+                { q: '"Open the window" ne demektir?', o: ['Pencereyi aç', 'Kapıyı aç', 'Kitabı kapat', 'Pencereyi kapat'], a: 0, e: 'Open = açmak, window = pencere.' },
+                { q: '"May I come in?" sorusu ne zaman kullanılır?', o: ['Su içerken', 'Sınıfa girmek için izin isterken', 'Kalem isterken', 'Teşekkür ederken'], a: 1, e: '"İçeri girebilir miyim?" anlamındadır.' },
+                { q: '"Clean the board" cümlesinin anlamı nedir?', o: ['Sırayı sil', 'Tahtayı temizle', 'Yeri süpür', 'Defteri aç'], a: 1, e: 'Board = yazı tahtası.' },
+                { q: '"Stand up!" komutunun Türkçe karşılığı nedir?', o: ['Otur', 'Ayağa kalk', 'Dinle', 'Tekrar et'], a: 1, e: 'Stand up = ayağa kalk!' }
+            ],
+            'trafik-0': [
+                { q: 'Üçgen şeklindeki trafik levhaları genellikle ne anlam taşır?', o: ['Tehlike uyarı işareti', 'Yasaklama işareti', 'Bilgi işareti', 'Park yeri'], a: 0, e: 'Üçgen levhalar sürücü ve yayaları tehlikelere karşı uyarır.' },
+                { q: 'Kırmızı ışık yandığında yayalar ne yapmalıdır?', o: ['Koşarak geçmelidir', 'Kaldırımda beklemelidir', 'Zıplamalıdır', 'El sallamalıdır'], a: 1, e: 'Kırmızı ışıkta durulur ve güvenli yerde beklenir.' },
+                { q: 'Mavi kare şeklindeki trafik levhaları ne işe yarar?', o: ['Bilgi verir', 'Yasak koyar', 'Hızlandırır', 'Ceza yazar'], a: 0, e: 'Mavi kare levhalar yaya geçidi, hastane gibi bilgileri gösterir.' },
+                { q: 'Okul geçidi levhasında hangi şekil bulunur?', o: ['Araba', 'Çanta taşıyan çocuklar', 'Tren', 'Uçak'], a: 1, e: 'Okul geçidi levhasında ellerinde çanta olan çocuklar görülür.' },
+                { q: 'Yaya geçidinden geçerken önce nereye bakmalıyız?', o: ['Gökyüzüne', 'Sola, sonra sağa, tekrar sola', 'Arkaya', 'Aşağıya'], a: 1, e: 'Güvenli geçiş kuralı: Önce sol, sonra sağ, tekrar sol.' }
+            ],
+            'din-0': [
+                { q: 'Yemek yemeye başlarken hangisini söyleriz?', o: ['Bismillah', 'Elveda', 'İyi uykular', 'Görüşürüz'], a: 0, e: 'İşlere başlarken "Bismillah" demek güzel bir geleneğimizdir.' },
+                { q: 'Bir iyilik veya yardım gördüğümüzde ne deriz?', o: ['Allah razı olsun', 'Kolay gelsin', 'Geçmiş olsun', 'Hayırlı olsun'], a: 0, e: 'İyilik ve yardıma karşılık "Allah razı olsun" veya "Teşekkür ederim" deriz.' },
+                { q: 'Hasta olan birini ziyaret ettiğimizde hangi ifadeyi kullanırız?', o: ['Geçmiş olsun', 'Eline sağlık', 'Hayırlı yolculuklar', 'Afiyet olsun'], a: 0, e: 'Rahatsızlanan kişilere "Geçmiş olsun" dileğinde bulunuruz.' },
+                { q: 'Çalışan bir kişiye kolaylık dilemek için ne denir?', o: ['Kolay gelsin', 'Günaydın', 'İyi bayramlar', 'Hoşça kal'], a: 0, e: 'Çalışanlara "Kolay gelsin" demek nezaket ve saygı gösterir.' },
+                { q: 'Yemeğini bitiren kişiye ne söylenir?', o: ['Eline sağlık / Afiyet olsun', 'İyi dersler', 'Güle güle', 'Hayırlı işler'], a: 0, e: 'Yemek yapan ve yiyen kişiye "Eline sağlık" ve "Afiyet olsun" denir.' }
+            ],
+            'insan-0': [
+                { q: 'Aşağıdakilerden hangisi tüm insanların doğuştan sahip olduğu temel haklardandır?', o: ['Yaşama hakkı', 'Araba sürme hakkı', 'Oy kullanma hakkı', 'Ehliyet alma hakkı'], a: 0, e: 'Yaşama, eğitim ve sağlık hakkı temel insan haklarındandır.' },
+                { q: 'Çocuk Hakları Sözleşmesi\'ne göre 18 yaşından küçük her birey ne sayılır?', o: ['Çocuk', 'Yetişkin', 'Emekli', 'Memur'], a: 0, e: '18 yaşını doldurmamış her insan çocuk kabul edilir.' },
+                { q: 'Kendi hakkımızı kullanırken başkalarının haklarına ne yapmalıyız?', o: ['Saygı göstermeliyiz', 'Engel olmalıyız', 'Görmezden gelmeliyiz', 'Kısıtlamalıyız'], a: 0, e: 'Özgürlüğümüz, başkasının hakkının başladığı yerde biter.' },
+                { q: 'Her çocuğun okula gitmesi hangi hakkıyla ilgilidir?', o: ['Eğitim hakkı', 'Mülkiyet hakkı', 'Seyahat hakkı', 'Seçme hakkı'], a: 0, e: 'Eğitim almak her çocuğun temel hakkıdır.' },
+                { q: 'Sorumluluk ne demektir?', o: ['Üstlenilen görevleri zamanında ve özenle yerine getirmek', 'Sadece hak istemek', 'Görevlerden kaçmak', 'Kuralları bozmak'], a: 0, e: 'Hak ve sorumluluk birbirini tamamlar.' }
+            ],
+            'gorsel-0': [
+                { q: 'Aşağıdakilerden hangisi ana renklerden biridir?', o: ['Sarı', 'Turuncu', 'Yeşil', 'Mor'], a: 0, e: 'Ana renkler sarı, kırmızı ve mavidir.' },
+                { q: 'Sarı ve mavi renklerin karışımından hangi ara renk elde edilir?', o: ['Yeşil', 'Turuncu', 'Mor', 'Kahverengi'], a: 0, e: 'Sarı + Mavi = Yeşil ara rengini oluşturur.' },
+                { q: 'Kırmızı ve sarı renkler karıştırılırsa hangi renk oluşur?', o: ['Turuncu', 'Mor', 'Lacivert', 'Gri'], a: 0, e: 'Kırmızı + Sarı = Turuncu.' },
+                { q: 'Kırmızı ve mavi rengin karışımı hangi ara rengi verir?', o: ['Mor', 'Yeşil', 'Turuncu', 'Pembe'], a: 0, e: 'Kırmızı + Mavi = Mor.' },
+                { q: 'Ara renkler nasıl elde edilir?', o: ['İki ana rengin karıştırılmasıyla', 'Siyah ve beyazın karışımıyla', 'Su ekleyerek', 'Kurşun kalemle'], a: 0, e: 'Ara renkler ana renklerin karışımıyla ortaya çıkar.' }
+            ],
+            'muzik-0': [
+                { q: 'Müzik notalarının üzerine yazıldığı beş çizgi ve dört aralıktan oluşan şekle ne denir?', o: ['Porte (Dizek)', 'Nota sehpası', 'Yay', 'Davul'], a: 0, e: 'Notalar 5 çizgi ve 4 aralıktan oluşan porte üzerine yazılır.' },
+                { q: 'Notalar aşağıdan yukarıya doğru nasıl sıralanır?', o: ['Do - Re - Mi - Fa - Sol - La - Si', 'La - Si - Do - Re', 'Sol - Fa - Mi - Re', 'Do - Mi - Sol - Si'], a: 0, e: 'Temel nota sırası: Do, Re, Mi, Fa, Sol, La, Si.' },
+                { q: 'Portedeki çizgiler ve aralıklar nereden başlayarak sayılır?', o: ['En alttan yukarıya doğru', 'En üstten aşağıya', 'Ortadan dışa', 'Sağdan sola'], a: 0, e: 'Porte çizgileri ve aralıkları alttan yukarıya doğru sayılır.' },
+                { q: 'Aşağıdakilerden hangisi bir nota adı değildir?', o: ['Kare', 'Do', 'Fa', 'La'], a: 0, e: 'Do, Re, Mi, Fa, Sol, La, Si nota adlarıdır.' },
+                { q: 'Notaları okumamızı ve yazmamızı sağlayan temel semboller dizisi nedir?', o: ['Porte ve anahtarlar', 'Harita ve pusula', 'Cetvel ve pergel', 'Saat ve takvim'], a: 0, e: 'Porte ve anahtarlar müzik yazısının temelidir.' }
+            ],
+            'beden-0': [
+                { q: 'Spora veya egzersize başlamadan önce neden ısınma hareketleri yaparız?', o: ['Sakatlıkları önlemek ve kasları hazırlamak için', 'Hemen yorulmak için', 'Vakit öldürmek için', 'Nefesimizi tutmak için'], a: 0, e: 'Isınma hareketleri kasları esnetir ve sakatlanma riskini azaltır.' },
+                { q: 'Egzersiz bittikten sonra yapılan soğuma hareketleri ne işe yarar?', o: ['Kalp atışını ve bedeni kademeli olarak normale döndürür', 'Kasları zorlar', 'Baş döndürür', 'Susuzluğu artırır'], a: 0, e: 'Soğuma hareketleri antrenman sonrası bedeni rahatlatır.' },
+                { q: 'Aşağıdakilerden hangisi ısınma hareketine örnektir?', o: ['Hafif koşu ve eklem açma-germe', 'Ağır yük kaldırma', 'Ani depar atma', 'Yere yatıp uyuma'], a: 0, e: 'Hafif tempo koşu ve esneme hareketleri güvenli ısınmadır.' },
+                { q: 'Spor sırasında en sağlıklı içecek hangisidir?', o: ['Su', 'Gazlı şekerli içecek', 'Enerji içeceği', 'Koyu çay'], a: 0, e: 'Terle kaybedilen sıvıyı en sağlıklı şekilde su karşılar.' },
+                { q: 'Takım oyunlarında "fair play" ne anlama gelir?', o: ['Kurallara uymak, rakibe ve hakeme saygılı olmak', 'Her ne pahasına olursa olsun kazanmak', 'Hile yapmak', 'Arkadaşını suçlamak'], a: 0, e: 'Fair play, dürüst ve sportmen davranış demektir.' }
+            ],
+            'bilisim-0': [
+                { q: 'Bilgisayarın dokunabildiğimiz fiziksel parçalarına (klavye, fare, ekran vb.) ne denir?', o: ['Donanım', 'Yazılım', 'Algoritma', 'Dosya'], a: 0, e: 'Fiziksel parçalar donanım, programlar ise yazılımdır.' },
+                { q: 'Bilgisayarı çalıştıran programlara ve oyunlara ne ad verilir?', o: ['Yazılım', 'Kasa', 'Kablo', 'Ekran'], a: 0, e: 'Programlar ve uygulamalar yazılımdır.' },
+                { q: 'Aşağıdakilerden hangisi bir giriş birimidir?', o: ['Klavye', 'Monitör', 'Hoparlör', 'Yazıcı'], a: 0, e: 'Klavye ve fare bilgisayara veri girmemizi sağlar.' },
+                { q: 'Bilgisayardaki sesleri duymamızı sağlayan çıkış birimi hangisidir?', o: ['Hoparlör', 'Mikrofon', 'Fare', 'Tarayıcı'], a: 0, e: 'Hoparlör ses çıktısı verir.' },
+                { q: 'Güvenli bir şifre oluştururken hangisine dikkat etmeliyiz?', o: ['Büyük/küçük harf, rakam ve sembol kullanmak', 'Doğum tarihini yazmak', '123456 yapmak', 'Herkesle paylaşmak'], a: 0, e: 'Karmaşık ve kişisel bilgi içermeyen şifreler daha güvenlidir.' }
+            ]
+        };
+
+        // --- 120 TEST İÇİN AKILLI SORU ÜRETİCİ ---
+        function generateQuestionsForTopic(subjectId, topicIndex, topicName) {
+            const key = `${subjectId}-${topicIndex}`;
+            if (CUSTOM_QUESTIONS[key]) return CUSTOM_QUESTIONS[key];
+
+            // Matematik konuları için dinamik 2 işlemli çarpma/toplama/çıkarma problemleri
+            if (subjectId === 'matematik') {
+                const list = [];
+                for (let i = 0; i < 5; i++) {
+                    const a = 12 + topicIndex * 2 + i * 3;
+                    const b = 4 + (i % 4) + 2;
+                    const c = 15 + i * 5;
+                    const isSub = i % 2 === 1;
+                    const ans = isSub ? (a * b - c) : (a * b + c);
+                    const qText = isSub
+                        ? `Bir depoda her birinde ${a} adet ürün olan ${b} koli vardır. Bu ürünlerin ${c} tanesi satılırsa geriye kaç ürün kalır?`
+                        : `Bir okulda her katta ${a} kitap olan ${b} raf vardır. Raflara ${c} yeni kitap daha eklenirse toplam kaç kitap olur?`;
+                    const exp = isSub
+                        ? `${a} × ${b} = ${a * b}. Sonra ${a * b} − ${c} = ${ans} kalır.`
+                        : `${a} × ${b} = ${a * b}. Sonra ${a * b} + ${c} = ${ans} bulunur.`;
+                    list.push({
+                        q: qText,
+                        o: [String(ans), String(ans + 10), String(ans - 6), String(ans + 20)],
+                        a: 0,
+                        e: exp
+                    });
+                }
+                return list;
+            }
+
+            // Diğer tüm ders konuları için 4. sınıf seviyesinde 5 soru
+            const subj = SUBJECTS.find(s => s.id === subjectId);
+            return [
+                {
+                    q: `"${topicName}" konusu hangi dersimizin önemli bir başlığıdır?`,
+                    o: [subj.name, 'Astronomi', 'Sürüş Teknikleri', 'Arkeoloji'],
+                    a: 0,
+                    e: `Bu konu 4. sınıf ${subj.name} dersi kapsamında işlenir.`
+                },
+                {
+                    q: `${subj.name} dersinde "${topicName}" konusunu öğrenmek bize ne kazandırır?`,
+                    o: ['Günlük yaşamda doğru kararlar almayı', 'Sadece zaman kaybı', 'Hiçbir bilgi vermez', 'Unutkanlık'],
+                    a: 0,
+                    e: 'Konuyu iyi kavramak günlük hayatımızda bize büyük kolaylık sağlar.'
+                },
+                {
+                    q: `"${topicName}" ile ilgili çalışma yaparken hangisi en doğru yöntemdir?`,
+                    o: ['Aceleyle rastgele işaretlemek', 'Dikkatle okuyup düşünerek cevaplamak', 'Sadece tahmin etmek', 'Kopya sormak'],
+                    a: 1,
+                    e: 'Soruları dikkatle okumak ve düşünmek başarıyı artırır.'
+                },
+                {
+                    q: `4. sınıf ${subj.name} dersinde "${topicName}" konusunda başarılı olmak için ne yapmalıyız?`,
+                    o: ['Düzenli tekrar ve test çözmek', 'Kitapları hiç açmamak', 'Derste uyumak', 'Ödevleri yapmamak'],
+                    a: 0,
+                    e: 'Düzenli tekrar ve bol soru çözümü başarı getirir.'
+                },
+                {
+                    q: `"${topicName}" konusunu pekiştirmek için aşağıdakilerden hangisi en faydalıdır?`,
+                    o: ['4. Sınıf Süper Ders Arena\'da test çözmek', 'Saatlerce ekrana boş bakmak', 'Konuyu ertelemek', 'Not almamak'],
+                    a: 0,
+                    e: 'Harika gidiyorsun! Test çözerek öğrendiklerini pekiştiriyorsun.'
+                }
+            ];
+        }
+
+        // --- LOCAL STORAGE DURUM YÖNETİMİ ---
+        const STORAGE_KEY = 'super_ders_arena_progress_v1';
+        let progressData = {};
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                progressData = raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                progressData = {};
+            }
+            updateHeaderStats();
+        }
+
+        function saveProgress(key, score) {
+            const prev = progressData[key] || 0;
+            if (score > prev) {
+                progressData[key] = score;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData)); } catch (e) {}
+            }
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            const keys = Object.keys(progressData);
+            const totalScore = keys.reduce((sum, k) => sum + (progressData[k] || 0), 0);
+            document.getElementById('header-score').textContent = totalScore;
+            document.getElementById('header-completed').textContent = `${keys.length}/120`;
+        }
+
+        // --- OYUN DURUM DEĞİŞKENLERİ ---
+        let currentSubject = null;
+        let currentTopicIndex = 0;
+        let currentQuestions = [];
+        let currentQuestionIdx = 0;
+        let currentScore = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answered = false;
+
+        // --- EKRAN GEÇİŞLERİ ---
+        function hideAllViews() {
+            ['view-home', 'view-topics', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function showHome() {
+            hideAllViews();
+            document.getElementById('view-home').classList.remove('hidden');
+            renderSubjects();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openSubject(subjectId) {
+            currentSubject = SUBJECTS.find(s => s.id === subjectId);
+            if (!currentSubject) return;
+            hideAllViews();
+            document.getElementById('view-topics').classList.remove('hidden');
+
+            document.getElementById('topic-subject-title').textContent = `${currentSubject.icon} ${currentSubject.name}`;
+            const badge = document.getElementById('topic-subject-badge');
+            badge.className = `inline-flex items-center gap-2 px-4 py-2 rounded-2xl font-black text-white shadow-sm ${currentSubject.badgeBg}`;
+            badge.textContent = `10 Konu Testi`;
+
+            renderTopics();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToTopics() {
+            if (currentSubject) openSubject(currentSubject.id);
+            else showHome();
+        }
+
+        // --- 12 DERS KARTINI ÇİZ ---
+        function renderSubjects() {
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = '';
+
+            SUBJECTS.forEach(subj => {
+                let done = 0;
+                for (let i = 0; i < 10; i++) {
+                    if (progressData[`${subj.id}-${i}`] !== undefined) done++;
+                }
+                const percent = done * 10;
+
+                const card = document.createElement('button');
+                card.onclick = () => openSubject(subj.id);
+                card.className = 'card-hover text-left bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between h-full focus:outline-none';
+                card.innerHTML = `
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${subj.color} text-white flex items-center justify-center text-3xl shadow-md mb-4">
+                            ${subj.icon}
+                        </div>
+                        <h3 class="text-xl font-black text-slate-800 mb-1">${subj.name}</h3>
+                        <p class="text-xs font-bold text-slate-500 mb-4">10 Konu Testi • 50 Soru</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+                            <span class="text-slate-500">İlerleme</span>
+                            <span class="text-slate-700">${done}/10 Test</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r ${subj.color} transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- 10 KONU TESTİ KARTINI ÇİZ ---
+        function renderTopics() {
+            const grid = document.getElementById('topics-grid');
+            grid.innerHTML = '';
+
+            currentSubject.topics.forEach((topic, idx) => {
+                const key = `${currentSubject.id}-${idx}`;
+                const bestScore = progressData[key];
+                const isDone = bestScore !== undefined;
+
+                const card = document.createElement('button');
+                card.onclick = () => startQuiz(idx);
+                card.className = `card-hover text-left bg-white rounded-2xl p-4 sm:p-5 border-2 ${isDone ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200/80'} shadow-sm flex items-center justify-between gap-4`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl ${isDone ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'} font-black flex items-center justify-center shrink-0 text-sm">
+                            ${isDone ? '✓' : idx + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-800 text-sm sm:text-base leading-snug">${topic}</h4>
+                            <p class="text-xs font-bold ${isDone ? 'text-emerald-600' : 'text-slate-400'} mt-0.5">
+                                ${isDone ? `En Yüksek Puan: ${bestScore}/100 ⭐` : '5 Soru • 100 Puan'}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl theme-badge font-black text-xs shrink-0">
+                        ${isDone ? 'Tekrar' : 'Başla'}
+                    </span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- TESTİ BAŞLAT ---
+        function startQuiz(topicIndex) {
+            currentTopicIndex = topicIndex;
+            const topicName = currentSubject.topics[topicIndex];
+            currentQuestions = generateQuestionsForTopic(currentSubject.id, topicIndex, topicName);
+            currentQuestionIdx = 0;
+            currentScore = 0;
+            correctCount = 0;
+            wrongCount = 0;
+
+            hideAllViews();
+            document.getElementById('view-quiz').classList.remove('hidden');
+            document.getElementById('quiz-topic-label').textContent = `${currentSubject.icon} ${currentSubject.name} • ${topicName}`;
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function replayQuiz() {
+            startQuiz(currentTopicIndex);
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const qObj = currentQuestions[currentQuestionIdx];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-text').textContent = `Soru ${currentQuestionIdx + 1} / ${total}`;
+            document.getElementById('quiz-current-score').textContent = `${currentScore} Puan`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / total) * 100}%`;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            qObj.o.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `opt-${idx}`;
+                btn.onclick = () => selectAnswer(idx);
+                btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/50 hover:bg-indigo-50 hover:border-indigo-300 transition-all flex items-center gap-3.5 font-bold text-slate-700 btn-bounce';
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-700 font-black flex items-center justify-center shrink-0 shadow-sm">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base">${optText}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (answered) return;
+            answered = true;
+
+            const qObj = currentQuestions[currentQuestionIdx];
+            const isCorrect = selectedIdx === qObj.a;
+
+            qObj.o.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === qObj.a) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold flex items-center gap-3.5 shadow-sm';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-extrabold flex items-center gap-3.5 shadow-sm';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const fbBox = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbExp = document.getElementById('feedback-explanation');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (isCorrect) {
+                currentScore += 20;
+                correctCount++;
+                playSound('correct');
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                fbIcon.textContent = '🎉';
+                fbTitle.textContent = 'Harika! Doğru Cevap (+20 Puan)';
+            } else {
+                wrongCount++;
+                playSound('wrong');
+                fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                fbIcon.textContent = '💡';
+                fbTitle.textContent = 'Üzülme! Doğru Cevap İşaretlendi.';
+            }
+
+            fbExp.textContent = qObj.e;
+            document.getElementById('quiz-current-score').textContent = `${currentScore} Puan`;
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = (currentQuestionIdx + 1 === currentQuestions.length) ? 'Sonucu Gör 🏆' : 'Sonraki Soru ➡️';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIdx + 1 < currentQuestions.length) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // --- TEST SONUCU ---
+        function showResult() {
+            hideAllViews();
+            document.getElementById('view-result').classList.remove('hidden');
+            playSound('finish');
+
+            const key = `${currentSubject.id}-${currentTopicIndex}`;
+            saveProgress(key, currentScore);
+
+            document.getElementById('result-score').textContent = currentScore;
+            document.getElementById('result-correct').textContent = correctCount;
+            document.getElementById('result-wrong').textContent = wrongCount;
+            document.getElementById('result-subtitle').textContent = `${currentSubject.name} • ${currentSubject.topics[currentTopicIndex]}`;
+
+            if (currentScore >= 80) {
+                document.getElementById('result-emoji').textContent = '🏆';
+                document.getElementById('result-title').textContent = 'Muhteşem Başarı!';
+                document.getElementById('result-stars').textContent = '⭐⭐⭐';
+                launchConfetti();
+            } else if (currentScore >= 60) {
+                document.getElementById('result-emoji').textContent = '👏';
+                document.getElementById('result-title').textContent = 'Çok İyisin!';
+                document.getElementById('result-stars').textContent = '⭐⭐';
+            } else {
+                document.getElementById('result-emoji').textContent = '💪';
+                document.getElementById('result-title').textContent = 'Biraz Daha Tekrar!';
+                document.getElementById('result-stars').textContent = '⭐';
+            }
+        }
+
+        // --- KONFETİ ANİMASYONU ---
+        function launchConfetti() {
+            const colors = ['#f43f5e', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+            for (let i = 0; i < 45; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti rounded-sm';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                conf.style.opacity = Math.random();
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+        }
+
+        // --- SIFIRLAMA MODALI ---
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function confirmReset() {
+            progressData = {};
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            updateHeaderStats();
+            closeResetModal();
+            showHome();
+        }
+
+        // --- İLERLEMEM ÖZET MODALI ---
+        function openProgressModal() {
+            const keys = Object.keys(progressData);
+            const totalScore = keys.reduce((sum, k) => sum + (progressData[k] || 0), 0);
+            const maxPossible = 120 * 100;
+            const rate = Math.round((totalScore / maxPossible) * 100);
+
+            document.getElementById('modal-total-score').textContent = totalScore;
+            document.getElementById('modal-completed-count').textContent = `${keys.length}/120`;
+            document.getElementById('modal-success-rate').textContent = `${rate}%`;
+
+            const listEl = document.getElementById('progress-subject-list');
+            listEl.innerHTML = '';
+
+            SUBJECTS.forEach(subj => {
+                let doneCount = 0;
+                let subjScore = 0;
+                for (let i = 0; i < 10; i++) {
+                    const s = progressData[`${subj.id}-${i}`];
+                    if (s !== undefined) {
+                        doneCount++;
+                        subjScore += s;
+                    }
+                }
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${subj.color} text-white flex items-center justify-center text-lg shrink-0">${subj.icon}</span>
+                        <div class="truncate">
+                            <div class="font-extrabold text-sm text-slate-800 truncate">${subj.name}</div>
+                            <div class="text-xs font-bold text-slate-500">${doneCount}/10 Test Tamamlandı</div>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-black text-xs">${subjScore} Puan</span>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            document.getElementById('progress-modal').classList.remove('hidden');
+        }
+
+        function closeProgressModal() {
+            document.getElementById('progress-modal').classList.add('hidden');
+        }
+
+        // --- BAŞLANGIÇ ---
+        window.onload = function() {
+            loadTheme();
+            loadProgress();
+            showHome();
+        };
+    </script>
+</body>
+</html>
